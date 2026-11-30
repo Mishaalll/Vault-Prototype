@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Audit Log – Admin{% endblock %}
+{% block content %}
+<h4 class="mb-4"><i class="bi bi-journal-text me-2" style="color:#7c83fd;"></i>Audit Log</h4>
+<div class="card">
+    <div class="card-body p-0">
+        {% if logs %}
+        <table class="table table-hover mb-0">
+            <thead><tr>
+                <th>#</th><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>ID</th>
+            </tr></thead>
+            <tbody>
+            {% for log in logs %}
+            <tr>
+                <td class="text-muted small">{{ log.id }}</td>
+                <td class="text-muted small">{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>{{ log.full_name or '—' }}</td>
+                <td><span class="badge bg-secondary">{{ log.action }}</span></td>
+                <td class="text-muted">{{ log.entity_name }}</td>
+                <td class="text-muted small">{{ log.entity_id or '—' }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-journal d-block"></i>
+            <h5>No audit events yet</h5>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} User – Admin{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin_users') }}" style="color:#7c83fd;">
+        <i class="bi bi-arrow-left me-1"></i>Back to Users
+    </a>
+</div>
+<div class="card" style="max-width:500px;">
+    <div class="card-header"><i class="bi bi-person-plus me-2"></i>{{ action }} User</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" name="full_name" class="form-control"
+                       value="{{ data.get('full_name','') }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control"
+                       value="{{ data.get('email','') }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="Min 4 characters" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Role <span class="text-danger">*</span></label>
+                <select name="role" class="form-select" required>
+                    <option value="">— select —</option>
+                    <option value="admin"  {% if data.get('role')=='admin'  %}selected{% endif %}>Admin</option>
+                    <option value="user"   {% if data.get('role')=='user'   %}selected{% endif %}>User</option>
+                    <option value="guest"  {% if data.get('role')=='guest'  %}selected{% endif %}>Guest</option>
+                </select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>{{ action }}
+                </button>
+                <a href="{{ url_for('admin_users') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

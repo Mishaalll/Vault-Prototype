@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: vault_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       vaultdb
+      POSTGRES_USER:     vaultuser
+      POSTGRES_PASSWORD: vaultpass
+    volumes:
+      - vault_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultuser -d vaultdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: vault_app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://vaultuser:vaultpass@db:5432/vaultdb
+      SECRET_KEY:   change-this-in-production-not-real
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  vault_pgdata:

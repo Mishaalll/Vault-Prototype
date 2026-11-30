@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – VaultProto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
+    <style>
+        body { background-color: #0f1117; color: #e0e0e0; min-height: 100vh; display:flex; align-items:center; justify-content:center; }
+        .login-card { background: #1a1d27; border: 1px solid #2e3147; border-radius: 12px; padding: 40px; width: 100%; max-width: 420px; }
+        .form-control { background-color: #22263a; border: 1px solid #2e3147; color: #e0e0e0; }
+        .form-control:focus { background-color: #22263a; border-color: #7c83fd; color: #e0e0e0; box-shadow: 0 0 0 0.2rem rgba(124,131,253,0.25); }
+        .btn-primary { background-color: #7c83fd; border-color: #7c83fd; width: 100%; }
+        .btn-primary:hover { background-color: #5a63f5; }
+        .brand { color: #7c83fd; font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <div class="text-center mb-4">
+        <i class="bi bi-shield-lock-fill" style="font-size:2.5rem; color:#7c83fd;"></i>
+        <div class="brand mt-2">VaultProto</div>
+        <p class="text-muted small">Password Vault Prototype</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} py-2">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+        </button>
+    </form>
+
+    <hr style="border-color:#2e3147; margin:24px 0;">
+    <p class="text-muted small text-center mb-1">Demo accounts:</p>
+    <div class="small text-center" style="color:#7f8c8d;">
+        admin@vault.demo / admin123<br>
+        user@vault.demo / user123<br>
+        guest@vault.demo / guest123
+    </div>
+    <div class="text-center mt-3">
+        <a href="{{ url_for('public') }}" style="color:#7c83fd; font-size:0.85rem;">View public page</a>
+    </div>
+</div>
+</body>
+</html>
